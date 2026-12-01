@@ -199,6 +199,10 @@ menu:
       name: Notes
       url: /notes/
       weight: 20
+    - identifier: talks
+      name: Talks
+      url: /talks/
+      weight: 25
     - identifier: about
       name: About
       url: /about/

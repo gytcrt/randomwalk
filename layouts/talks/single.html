@@ -1,0 +1,93 @@
+{{- define "main" }}
+
+{{/*
+  Talks page. The list lives in the front matter of content/talks/index.md
+  under `talks:` (fields are documented there). Entries are sorted newest
+  first and grouped by year here, so their order in the file doesn't matter.
+  Photos and files sit next to index.md and are looked up as page resources.
+*/}}
+
+<article class="post-single talks-page">
+  <header class="post-header">
+    {{ partial "breadcrumbs.html" . }}
+    <h1 class="post-title">
+      {{- .Title -}}
+      {{- if .Draft -}}<sup><span class="entry-isdraft">&nbsp;&nbsp;[draft]</span></sup>{{- end -}}
+    </h1>
+  </header>
+
+  {{- if .Content }}
+  <div class="post-content talks-intro">
+    {{- .Content -}}
+  </div>
+  {{- end }}
+
+  {{- $page := . }}
+  {{- $year := "" }}
+  {{- range $i, $talk := sort (.Params.talks | default slice) "date" "desc" }}
+  {{- $date := time.AsTime $talk.date }}
+  {{- if ne ($date.Format "2006") $year }}
+  {{- if $year }}
+  </section>
+  {{- end }}
+  {{- $year = $date.Format "2006" }}
+  <section class="talks-year">
+    <h2 class="talks-year-header">{{ $year }}</h2>
+  {{- end }}
+
+    <div class="talk">
+      <div class="talk-text">
+        <div class="talk-title">
+          {{- with $talk.url -}}
+          <a href="{{ . }}" target="_blank" rel="noopener">{{ $talk.title }}</a>
+          {{- else -}}
+          {{ $talk.title }}
+          {{- end -}}
+        </div>
+
+        {{- $meta := slice }}
+        {{- with $talk.event }}{{ $meta = $meta | append . }}{{ end }}
+        {{- with $talk.location }}{{ $meta = $meta | append . }}{{ end }}
+        {{- $meta = $meta | append ($date.Format "January 2") }}
+        {{- with $talk.note }}{{ $meta = $meta | append . }}{{ end }}
+        <div class="talk-meta">{{ delimit $meta " · " }}</div>
+
+        {{- with $talk.links }}
+        <div class="talk-links">
+          {{- range $j, $link := . }}
+          {{- $href := $link.url }}
+          {{- with $page.Resources.GetMatch $link.url }}{{ $href = .RelPermalink }}{{ end }}
+          {{- if $j }} · {{ end -}}
+          <a href="{{ $href }}" target="_blank" rel="noopener">{{ $link.name }}</a>
+          {{- end }}
+        </div>
+        {{- end }}
+      </div>
+
+      {{- with $talk.image }}
+      {{- with $page.Resources.GetMatch . }}
+      {{- $thumb := .Fill (printf "400x224 q82 %s" ($talk.image_anchor | default "Center")) }}
+      {{- $full := . }}
+      {{- if gt .Width 1600 }}{{ $full = .Resize "1600x q85" }}{{ end }}
+      {{- $alt := $talk.image_alt | default $talk.title }}
+      {{- if $talk.video }}
+      <a class="talk-thumb glightbox" href="{{ $talk.video }}" data-gallery="talk-{{ $i }}" aria-label="Play video: {{ $talk.title }}">
+        <img src="{{ $thumb.RelPermalink }}" alt="{{ $alt }}" width="200" height="112" loading="lazy" decoding="async">
+        <span class="talk-play" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><polygon points="7 4 21 12 7 20 7 4"></polygon></svg></span>
+      </a>
+      {{- else }}
+      <a class="talk-thumb glightbox" href="{{ $full.RelPermalink }}" data-gallery="talk-{{ $i }}" data-type="image" data-title="{{ $talk.event }}" aria-label="Enlarge photo: {{ $alt }}">
+        <img src="{{ $thumb.RelPermalink }}" alt="{{ $alt }}" width="200" height="112" loading="lazy" decoding="async">
+      </a>
+      {{- end }}
+      {{- end }}
+      {{- end }}
+    </div>
+  {{- end }}
+  {{- if $year }}
+  </section>
+  {{- end }}
+
+</article>
+
+{{- end }}{{/* end main */}}

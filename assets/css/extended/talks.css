@@ -1,0 +1,150 @@
+/*--------------------------------------------------------------
+# TALKS PAGE
+# Every rule is scoped to .talks-page (layouts/talks/single.html),
+# so nothing here affects the rest of the site.
+--------------------------------------------------------------*/
+.talks-page .talks-year {
+  margin-top: 40px;
+  padding-bottom: 28px;
+  border-bottom: 2px solid var(--border);
+}
+
+.talks-page .talks-year:last-of-type {
+  border-bottom: none;
+}
+
+.talks-page .talks-year-header {
+  font-size: 24px;
+  margin: 0 0 12px;
+}
+
+/* One talk: text on the left, optional thumbnail on the right.
+   The thumbnail wraps below the text when the row gets narrow. */
+.talks-page .talk {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  gap: 12px 24px;
+  padding: 28px 0;
+}
+
+.talks-page .talk:first-of-type {
+  padding-top: 0;
+}
+
+.talks-page .talk:last-of-type {
+  padding-bottom: 0;
+}
+
+/* Thin rule between talks in the same year */
+.talks-page .talk + .talk {
+  border-top: 1px solid var(--border);
+}
+
+.talks-page .talk-text {
+  flex: 1 1 360px;
+  min-width: 0;
+}
+
+.talks-page .talk-title {
+  font-size: var(--base-font-size);
+  line-height: 1.45;
+}
+
+.talks-page .talk-title a {
+  color: var(--primary);
+  text-decoration: none;
+}
+
+.talks-page .talk-title a:hover {
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 3px;
+}
+
+.talks-page .talk-meta,
+.talks-page .talk-links {
+  font-size: 16px;
+  line-height: 1.5;
+  color: var(--secondary);
+}
+
+.talks-page .talk-meta {
+  margin-top: 4px;
+}
+
+.talks-page .talk-links {
+  margin-top: 2px;
+}
+
+.talks-page .talk-links a {
+  color: var(--secondary);
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 3px;
+  transition: color 0.2s ease;
+}
+
+.talks-page .talk-links a:hover {
+  color: var(--primary);
+}
+
+.talks-page .talk-thumb {
+  position: relative;
+  display: block;
+  flex: 0 0 200px;
+  width: 200px;
+  height: 112px;
+  border-radius: 4px;
+  overflow: hidden;
+  background-color: var(--code-bg);
+}
+
+.talks-page .talk-thumb img {
+  display: block;
+  width: 200px;
+  height: 112px;
+  margin: 0;
+  border-radius: 0;
+  object-fit: cover;
+}
+
+.talks-page .talk-play {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 36px;
+  height: 36px;
+  margin: -18px 0 0 -18px;
+  border-radius: 50%;
+  background-color: rgba(0, 0, 0, 0.6);
+  color: #fff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+@media (max-width: 768px) {
+  .talks-page .talks-year {
+    margin-top: 28px;
+    padding-bottom: 22px;
+  }
+
+  .talks-page .talks-year-header {
+    font-size: 21px;
+    margin-bottom: 10px;
+  }
+
+  .talks-page .talk {
+    padding: 22px 0;
+  }
+
+  .talks-page .talk-title {
+    line-height: 1.4;
+  }
+
+  .talks-page .talk-meta,
+  .talks-page .talk-links {
+    font-size: 14.5px;
+  }
+}
